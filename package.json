@@ -1,0 +1,21 @@
+{
+  "name": "0-to-3-points-chosen-risk-score-shows-a-point-threshold-spread",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "0 to 3 Points: CHOSEN Risk Score Shows a 3-Point Threshold Spread Across 4 Runs — reproducible calculators & Insights report",
+  "license": "MIT",
+  "author": "TRANSCEND DATA LLC",
+  "scripts": {
+    "run": "node src/run_all.js",
+    "test": "node src/run_all.js"
+  },
+  "keywords": [
+    "Health & Clinical",
+    "HC-06",
+    "trend",
+    "calculator",
+    "insights",
+    "open-data"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-02520",
+  "article_key": "covid-chosen-risk-score-threshold-comparison",
+  "title_en": "0 to 3 Points: CHOSEN Risk Score Shows a 3-Point Threshold Spread Across 4 Runs",
+  "source_report": "https://www.supercalculator.top/insights/covid-chosen-risk-score-threshold-comparison",
+  "chart_type": "bar",
+  "unit": "points",
+  "labels": [
+    "safe 安全区",
+    "warning 临界区",
+    "critical 超限区",
+    "越界 BLOCK 边界"
+  ],
+  "values": [
+    0,
+    2,
+    2,
+    3
+  ],
+  "highlight_index": 3
+}

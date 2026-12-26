@@ -1,0 +1,420 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-02520",
+    "key": "covid-chosen-risk-score-threshold-comparison",
+    "kind": "trend",
+    "domain": "HC",
+    "sub_category": "HC-06",
+    "report_url": "https://www.supercalculator.top/insights/covid-chosen-risk-score-threshold-comparison"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_hc_1682_covid_home_safely_now_chosen_risk_score_covid_19",
+      "name_source": "generated from id + slug",
+      "calculator_id": "HC-1682",
+      "slug": "covid-home-safely-now-chosen-risk-score-covid-19--hc-1682",
+      "site_url": "https://www.supercalculator.top/calc/covid-home-safely-now-chosen-risk-score-covid-19--hc-1682",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "age": {
+            "type": "number",
+            "description": "age (years)",
+            "default": 45
+          },
+          "age_unit": {
+            "type": "string",
+            "enum": [
+              "years"
+            ],
+            "default": "years"
+          },
+          "respiratory_rate": {
+            "type": "number",
+            "description": "respiratory_rate (breaths/min)",
+            "default": 18
+          },
+          "respiratory_rate_unit": {
+            "type": "string",
+            "enum": [
+              "breaths/min"
+            ],
+            "default": "breaths/min"
+          },
+          "spo2": {
+            "type": "number",
+            "description": "spo2 (%)",
+            "default": 97
+          },
+          "spo2_unit": {
+            "type": "string",
+            "enum": [
+              "%"
+            ],
+            "default": "%"
+          },
+          "comorbidities_count": {
+            "type": "number",
+            "description": "comorbidities_count (empty)",
+            "default": 0
+          },
+          "comorbidities_count_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "altered_mental_status": {
+            "type": "string",
+            "description": "altered_mental_status (-)",
+            "enum": [
+              "no",
+              "yes"
+            ],
+            "default": "no"
+          }
+        },
+        "required": [
+          "age",
+          "respiratory_rate",
+          "spo2",
+          "comorbidities_count",
+          "altered_mental_status"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "chosen_score": {
+            "type": "number",
+            "description": "chosen_score (points)"
+          },
+          "risk_level": {
+            "type": "number",
+            "description": "risk_level (category)"
+          }
+        }
+      },
+      "source": "src/covid-home-safely-now-chosen-risk-score-covid-19--hc-1682.js"
+    },
+    {
+      "name": "calc_hc_2390_hc_06_004_hc_2390",
+      "name_source": "generated from id + slug",
+      "calculator_id": "HC-2390",
+      "slug": "hc-06-004--hc-2390",
+      "site_url": "https://www.supercalculator.top/calc/hc-06-004--hc-2390",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "age_years": {
+            "type": "number",
+            "description": "age_years (y)",
+            "default": 65
+          },
+          "age_years_unit": {
+            "type": "string",
+            "enum": [
+              "y"
+            ],
+            "default": "y"
+          },
+          "sex": {
+            "type": "string",
+            "description": "sex (-)",
+            "enum": [
+              "male",
+              "female"
+            ],
+            "default": "male"
+          },
+          "respiratory_rate": {
+            "type": "number",
+            "description": "respiratory_rate (次/min)",
+            "default": 20
+          },
+          "respiratory_rate_unit": {
+            "type": "string",
+            "enum": [
+              "次/min",
+              "1/min",
+              "rpm"
+            ],
+            "default": "次/min"
+          },
+          "systolic_bp": {
+            "type": "number",
+            "description": "systolic_bp (mmHg)",
+            "default": 120
+          },
+          "systolic_bp_unit": {
+            "type": "string",
+            "enum": [
+              "mmHg",
+              "kPa"
+            ],
+            "default": "mmHg"
+          },
+          "pulse_rate": {
+            "type": "number",
+            "description": "pulse_rate (次/min)",
+            "default": 80
+          },
+          "pulse_rate_unit": {
+            "type": "string",
+            "enum": [
+              "次/min",
+              "1/min"
+            ],
+            "default": "次/min"
+          },
+          "temperature_c": {
+            "type": "number",
+            "description": "temperature_c (°C)",
+            "default": 37
+          },
+          "temperature_c_unit": {
+            "type": "string",
+            "enum": [
+              "°C",
+              "°F"
+            ],
+            "default": "°C"
+          },
+          "altered_mental_status": {
+            "type": "string",
+            "description": "altered_mental_status (-)",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "default": "0"
+          },
+          "oxygen_saturation": {
+            "type": "number",
+            "description": "oxygen_saturation (%)",
+            "default": 96
+          },
+          "oxygen_saturation_unit": {
+            "type": "string",
+            "enum": [
+              "%"
+            ],
+            "default": "%"
+          },
+          "blood_urea_mmol": {
+            "type": "number",
+            "description": "blood_urea_mmol (mmol/L)",
+            "default": 5
+          },
+          "blood_urea_mmol_unit": {
+            "type": "string",
+            "enum": [
+              "mmol/L",
+              "mg/dL"
+            ],
+            "default": "mmol/L"
+          },
+          "sodium_mmol": {
+            "type": "number",
+            "description": "sodium_mmol (mmol/L)",
+            "default": 140
+          },
+          "sodium_mmol_unit": {
+            "type": "string",
+            "enum": [
+              "mmol/L",
+              "mEq/L"
+            ],
+            "default": "mmol/L"
+          },
+          "glucose_mmol": {
+            "type": "number",
+            "description": "glucose_mmol (mmol/L)",
+            "default": 5.5
+          },
+          "glucose_mmol_unit": {
+            "type": "string",
+            "enum": [
+              "mmol/L",
+              "mg/dL"
+            ],
+            "default": "mmol/L"
+          },
+          "hematocrit_pct": {
+            "type": "number",
+            "description": "hematocrit_pct (%)",
+            "default": 40
+          },
+          "hematocrit_pct_unit": {
+            "type": "string",
+            "enum": [
+              "%",
+              "L/L"
+            ],
+            "default": "%"
+          },
+          "pleural_effusion": {
+            "type": "string",
+            "description": "pleural_effusion (-)",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "default": "0"
+          },
+          "nursing_home_resident": {
+            "type": "string",
+            "description": "nursing_home_resident (-)",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "default": "0"
+          },
+          "neoplasm": {
+            "type": "string",
+            "description": "neoplasm (-)",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "default": "0"
+          },
+          "liver_disease": {
+            "type": "string",
+            "description": "liver_disease (-)",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "default": "0"
+          },
+          "congestive_heart_failure": {
+            "type": "string",
+            "description": "congestive_heart_failure (-)",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "default": "0"
+          },
+          "cerebrovascular_disease": {
+            "type": "string",
+            "description": "cerebrovascular_disease (-)",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "default": "0"
+          },
+          "renal_disease": {
+            "type": "string",
+            "description": "renal_disease (-)",
+            "enum": [
+              "0",
+              "1"
+            ],
+            "default": "0"
+          },
+          "urine_leukocyte_esterase": {
+            "type": "string",
+            "description": "urine_leukocyte_esterase (-)",
+            "enum": [
+              "negative",
+              "positive"
+            ],
+            "default": "negative"
+          },
+          "urine_nitrite": {
+            "type": "string",
+            "description": "urine_nitrite (-)",
+            "enum": [
+              "negative",
+              "positive"
+            ],
+            "default": "negative"
+          }
+        },
+        "required": [
+          "age_years",
+          "sex",
+          "respiratory_rate",
+          "systolic_bp",
+          "pulse_rate",
+          "temperature_c",
+          "altered_mental_status",
+          "oxygen_saturation",
+          "blood_urea_mmol",
+          "sodium_mmol",
+          "glucose_mmol",
+          "hematocrit_pct",
+          "pleural_effusion",
+          "nursing_home_resident",
+          "neoplasm",
+          "liver_disease",
+          "congestive_heart_failure",
+          "cerebrovascular_disease",
+          "renal_disease",
+          "urine_leukocyte_esterase",
+          "urine_nitrite"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "psi_score": {
+            "type": "number",
+            "description": "psi_score (分)"
+          },
+          "psi_class": {
+            "type": "number",
+            "description": "psi_class (级)"
+          },
+          "qsofa_score": {
+            "type": "number",
+            "description": "qsofa_score (分)"
+          },
+          "uti_evidence_score": {
+            "type": "number",
+            "description": "uti_evidence_score (分)"
+          },
+          "sepsis_high_risk": {
+            "type": "number",
+            "description": "sepsis_high_risk (1=是)"
+          }
+        }
+      },
+      "source": "src/hc-06-004--hc-2390.js"
+    }
+  ]
+}

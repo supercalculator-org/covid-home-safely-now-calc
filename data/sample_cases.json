@@ -1,0 +1,871 @@
+{
+  "article_id": "TRD-02520",
+  "article_key": "covid-chosen-risk-score-threshold-comparison",
+  "content_type": "data_trend_report",
+  "domain": "HC",
+  "sub_category": "HC-06",
+  "report_url": "https://www.supercalculator.top/insights/covid-chosen-risk-score-threshold-comparison",
+  "calculators": [
+    {
+      "id": "HC-1682",
+      "slug": "covid-home-safely-now-chosen-risk-score-covid-19--hc-1682",
+      "url": "https://www.supercalculator.top/calc/covid-home-safely-now-chosen-risk-score-covid-19--hc-1682",
+      "standard_ref": "REF-HC-06",
+      "title_en": "COVID Home Safely Now (CHOSEN) Risk Score for COVID-19",
+      "title_zh": "COVID Home Safely Now (CHOSEN) 风险评分 for COVID-19",
+      "source_file": "src/covid-home-safely-now-chosen-risk-score-covid-19--hc-1682.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "age",
+            "type": "number",
+            "default_value": 45,
+            "min": 0,
+            "max": 120,
+            "step": 1,
+            "default_unit": "years",
+            "allowed_units": [
+              "years"
+            ],
+            "unit_factors_to_si": {
+              "years": 1
+            }
+          },
+          {
+            "key": "respiratory_rate",
+            "type": "number",
+            "default_value": 18,
+            "min": 5,
+            "max": 60,
+            "step": 1,
+            "default_unit": "breaths/min",
+            "allowed_units": [
+              "breaths/min"
+            ],
+            "unit_factors_to_si": {
+              "breaths/min": 1
+            }
+          },
+          {
+            "key": "spo2",
+            "type": "number",
+            "default_value": 97,
+            "min": 50,
+            "max": 100,
+            "step": 0.1,
+            "default_unit": "%",
+            "allowed_units": [
+              "%"
+            ],
+            "unit_factors_to_si": {
+              "%": 1
+            }
+          },
+          {
+            "key": "comorbidities_count",
+            "type": "number",
+            "default_value": 0,
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "altered_mental_status",
+            "type": "select",
+            "default_value": "no",
+            "options": [
+              {
+                "value": "no",
+                "label_zh": "否",
+                "label_en": "No"
+              },
+              {
+                "value": "yes",
+                "label_zh": "是",
+                "label_en": "Yes"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "chosen_score",
+            "unit": "points",
+            "precision": 0,
+            "is_primary": true
+          },
+          {
+            "key": "risk_level",
+            "unit": "category",
+            "precision": 0,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": false
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "成人常规基准病例",
+          "name_zh_tw": "成人常規基準病例",
+          "name_en": "Standard Adult Baseline Case",
+          "name_ja": "標準的な成人ベースライン症例",
+          "name_fr": "Cas adulte standard de référence",
+          "name_es": "Caso adulto estándar de referencia",
+          "inputs": {
+            "age": 35,
+            "respiratory_rate": 16,
+            "spo2": 98,
+            "comorbidities_count": 0,
+            "altered_mental_status": "no"
+          },
+          "units": {
+            "age": "years",
+            "respiratory_rate": "breaths/min",
+            "spo2": "%",
+            "comorbidities_count": "empty"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "临界/轻度异常病例",
+          "name_zh_tw": "臨界/輕度異常病例",
+          "name_en": "Borderline / Mild Abnormal Case",
+          "name_ja": "境界域・軽度異常症例",
+          "name_fr": "Cas limite / anomalie légère",
+          "name_es": "Caso límite / anomalía leve",
+          "inputs": {
+            "age": 68,
+            "respiratory_rate": 23,
+            "spo2": 95,
+            "comorbidities_count": 1,
+            "altered_mental_status": "no"
+          },
+          "units": {
+            "age": "years",
+            "respiratory_rate": "breaths/min",
+            "spo2": "%",
+            "comorbidities_count": "empty"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "重度超限高危病例",
+          "name_zh_tw": "重度超限高危病例",
+          "name_en": "Severe High-Risk Alert Case",
+          "name_ja": "重度・高リスク警告症例",
+          "name_fr": "Cas sévère à haut risque",
+          "name_es": "Caso grave de alto riesgo",
+          "inputs": {
+            "age": 75,
+            "respiratory_rate": 28,
+            "spo2": 90,
+            "comorbidities_count": 3,
+            "altered_mental_status": "yes"
+          },
+          "units": {
+            "age": "years",
+            "respiratory_rate": "breaths/min",
+            "spo2": "%",
+            "comorbidities_count": "empty"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "美制/传统单位换算",
+          "name_zh_tw": "美制/傳統單位換算",
+          "name_en": "US / Conventional Units Conversion",
+          "name_ja": "米国式・従来単位への換算",
+          "name_fr": "Conversion d'unités US / usuelles",
+          "name_es": "Conversión a unidades EE. UU. / convencionales",
+          "inputs": {
+            "age": 50,
+            "respiratory_rate": 20,
+            "spo2": 93,
+            "comorbidities_count": 2,
+            "altered_mental_status": "no"
+          },
+          "units": {
+            "age": "years",
+            "respiratory_rate": "breaths/min",
+            "spo2": "%",
+            "comorbidities_count": "empty"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "特殊人群参数校核",
+          "name_zh_tw": "特殊族群參數校核",
+          "name_en": "Special Population Calibration",
+          "name_ja": "特殊患者群のパラメータ校正",
+          "name_fr": "Calibration pour population spéciale",
+          "name_es": "Calibración para población especial",
+          "inputs": {
+            "age": 64,
+            "respiratory_rate": 21,
+            "spo2": 94,
+            "comorbidities_count": 1,
+            "altered_mental_status": "no"
+          },
+          "units": {
+            "age": "years",
+            "respiratory_rate": "breaths/min",
+            "spo2": "%",
+            "comorbidities_count": "empty"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "HC-2390",
+      "slug": "hc-06-004--hc-2390",
+      "url": "https://www.supercalculator.top/calc/hc-06-004--hc-2390",
+      "standard_ref": "REF-HC-06",
+      "title_en": "Urinary Tract Infection · PSI Severity Index & qSOFA Sepsis Screening Calculator",
+      "title_zh": "尿路感染 · PSI 严重指数与 qSOFA 脓毒症筛查计算器",
+      "source_file": "src/hc-06-004--hc-2390.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "age_years",
+            "type": "number",
+            "default_value": 65,
+            "min": 18,
+            "max": 110,
+            "step": 1,
+            "default_unit": "y",
+            "allowed_units": [
+              "y"
+            ],
+            "unit_factors_to_si": {
+              "y": 1
+            }
+          },
+          {
+            "key": "sex",
+            "type": "select",
+            "default_value": "male",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "male",
+                "label_zh": "男性",
+                "label_en": "Male"
+              },
+              {
+                "value": "female",
+                "label_zh": "女性",
+                "label_en": "Female"
+              }
+            ]
+          },
+          {
+            "key": "respiratory_rate",
+            "type": "number",
+            "default_value": 20,
+            "min": 4,
+            "max": 60,
+            "step": 1,
+            "default_unit": "次/min",
+            "allowed_units": [
+              "次/min",
+              "1/min",
+              "rpm"
+            ],
+            "unit_factors_to_si": {
+              "次/min": 1,
+              "1/min": 1,
+              "rpm": 1
+            }
+          },
+          {
+            "key": "systolic_bp",
+            "type": "number",
+            "default_value": 120,
+            "min": 40,
+            "max": 260,
+            "step": 1,
+            "default_unit": "mmHg",
+            "allowed_units": [
+              "mmHg",
+              "kPa"
+            ],
+            "unit_factors_to_si": {
+              "mmHg": 1,
+              "kPa": 7.50062
+            }
+          },
+          {
+            "key": "pulse_rate",
+            "type": "number",
+            "default_value": 80,
+            "min": 20,
+            "max": 220,
+            "step": 1,
+            "default_unit": "次/min",
+            "allowed_units": [
+              "次/min",
+              "1/min"
+            ],
+            "unit_factors_to_si": {
+              "次/min": 1,
+              "1/min": 1
+            }
+          },
+          {
+            "key": "temperature_c",
+            "type": "number",
+            "default_value": 37,
+            "min": 30,
+            "max": 45,
+            "step": 0.1,
+            "default_unit": "°C",
+            "allowed_units": [
+              "°C",
+              "°F"
+            ],
+            "unit_factors_to_si": {
+              "°C": 1,
+              "°F": 0.5556
+            }
+          },
+          {
+            "key": "altered_mental_status",
+            "type": "select",
+            "default_value": "0",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "意识正常（GCS 15）",
+                "label_en": "Normal mentation (GCS 15)"
+              },
+              {
+                "value": "1",
+                "label_zh": "意识改变（GCS < 15）",
+                "label_en": "Altered mentation (GCS < 15)"
+              }
+            ]
+          },
+          {
+            "key": "oxygen_saturation",
+            "type": "number",
+            "default_value": 96,
+            "min": 50,
+            "max": 100,
+            "step": 1,
+            "default_unit": "%",
+            "allowed_units": [
+              "%"
+            ],
+            "unit_factors_to_si": {
+              "%": 1
+            }
+          },
+          {
+            "key": "blood_urea_mmol",
+            "type": "number",
+            "default_value": 5,
+            "min": 0.5,
+            "max": 60,
+            "step": 0.1,
+            "default_unit": "mmol/L",
+            "allowed_units": [
+              "mmol/L",
+              "mg/dL"
+            ],
+            "unit_factors_to_si": {
+              "mmol/L": 1,
+              "mg/dL": 0.357
+            }
+          },
+          {
+            "key": "sodium_mmol",
+            "type": "number",
+            "default_value": 140,
+            "min": 95,
+            "max": 180,
+            "step": 1,
+            "default_unit": "mmol/L",
+            "allowed_units": [
+              "mmol/L",
+              "mEq/L"
+            ],
+            "unit_factors_to_si": {
+              "mmol/L": 1,
+              "mEq/L": 1
+            }
+          },
+          {
+            "key": "glucose_mmol",
+            "type": "number",
+            "default_value": 5.5,
+            "min": 1,
+            "max": 60,
+            "step": 0.1,
+            "default_unit": "mmol/L",
+            "allowed_units": [
+              "mmol/L",
+              "mg/dL"
+            ],
+            "unit_factors_to_si": {
+              "mmol/L": 1,
+              "mg/dL": 0.0555
+            }
+          },
+          {
+            "key": "hematocrit_pct",
+            "type": "number",
+            "default_value": 40,
+            "min": 10,
+            "max": 70,
+            "step": 0.1,
+            "default_unit": "%",
+            "allowed_units": [
+              "%",
+              "L/L"
+            ],
+            "unit_factors_to_si": {
+              "%": 1,
+              "L/L": 100
+            }
+          },
+          {
+            "key": "pleural_effusion",
+            "type": "select",
+            "default_value": "0",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "无胸腔积液",
+                "label_en": "No pleural effusion"
+              },
+              {
+                "value": "1",
+                "label_zh": "存在胸腔积液",
+                "label_en": "Pleural effusion present"
+              }
+            ]
+          },
+          {
+            "key": "nursing_home_resident",
+            "type": "select",
+            "default_value": "0",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "否（社区居住）",
+                "label_en": "No (community dwelling)"
+              },
+              {
+                "value": "1",
+                "label_zh": "是（养老机构居住）",
+                "label_en": "Yes (nursing home)"
+              }
+            ]
+          },
+          {
+            "key": "neoplasm",
+            "type": "select",
+            "default_value": "0",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "无肿瘤病史",
+                "label_en": "No neoplasm"
+              },
+              {
+                "value": "1",
+                "label_zh": "有肿瘤病史",
+                "label_en": "Active neoplasm"
+              }
+            ]
+          },
+          {
+            "key": "liver_disease",
+            "type": "select",
+            "default_value": "0",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "无肝病",
+                "label_en": "No liver disease"
+              },
+              {
+                "value": "1",
+                "label_zh": "有慢性肝病",
+                "label_en": "Chronic liver disease"
+              }
+            ]
+          },
+          {
+            "key": "congestive_heart_failure",
+            "type": "select",
+            "default_value": "0",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "无心衰",
+                "label_en": "No heart failure"
+              },
+              {
+                "value": "1",
+                "label_zh": "有充血性心衰",
+                "label_en": "Congestive heart failure"
+              }
+            ]
+          },
+          {
+            "key": "cerebrovascular_disease",
+            "type": "select",
+            "default_value": "0",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "无脑血管病",
+                "label_en": "No cerebrovascular disease"
+              },
+              {
+                "value": "1",
+                "label_zh": "有脑血管病",
+                "label_en": "Cerebrovascular disease"
+              }
+            ]
+          },
+          {
+            "key": "renal_disease",
+            "type": "select",
+            "default_value": "0",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "0",
+                "label_zh": "无肾脏疾病",
+                "label_en": "No renal disease"
+              },
+              {
+                "value": "1",
+                "label_zh": "有慢性肾病",
+                "label_en": "Chronic renal disease"
+              }
+            ]
+          },
+          {
+            "key": "urine_leukocyte_esterase",
+            "type": "select",
+            "default_value": "negative",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "negative",
+                "label_zh": "阴性",
+                "label_en": "Negative"
+              },
+              {
+                "value": "positive",
+                "label_zh": "阳性",
+                "label_en": "Positive"
+              }
+            ]
+          },
+          {
+            "key": "urine_nitrite",
+            "type": "select",
+            "default_value": "negative",
+            "default_unit": "",
+            "options": [
+              {
+                "value": "negative",
+                "label_zh": "阴性",
+                "label_en": "Negative"
+              },
+              {
+                "value": "positive",
+                "label_zh": "阳性",
+                "label_en": "Positive"
+              }
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "key": "psi_score",
+            "unit": "分",
+            "precision": 0,
+            "is_primary": true
+          },
+          {
+            "key": "psi_class",
+            "unit": "级",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "qsofa_score",
+            "unit": "分",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "uti_evidence_score",
+            "unit": "分",
+            "precision": 0,
+            "is_primary": false
+          },
+          {
+            "key": "sepsis_high_risk",
+            "unit": "1=是",
+            "precision": 0,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "成人常规基准病例",
+          "name_zh_tw": "成人常規基準病例",
+          "name_en": "Standard Adult Baseline Case",
+          "name_ja": "標準的な成人ベースライン症例",
+          "name_fr": "Cas adulte standard de référence",
+          "name_es": "Caso adulto estándar de referencia",
+          "inputs": {
+            "age_years": 42,
+            "sex": "male",
+            "respiratory_rate": 18,
+            "systolic_bp": 122,
+            "pulse_rate": 78,
+            "temperature_c": 37.2,
+            "altered_mental_status": "0",
+            "oxygen_saturation": 98,
+            "blood_urea_mmol": 4.5,
+            "sodium_mmol": 140,
+            "glucose_mmol": 5.4,
+            "hematocrit_pct": 42,
+            "pleural_effusion": "0",
+            "nursing_home_resident": "0",
+            "neoplasm": "0",
+            "liver_disease": "0",
+            "congestive_heart_failure": "0",
+            "cerebrovascular_disease": "0",
+            "renal_disease": "0",
+            "urine_leukocyte_esterase": "positive",
+            "urine_nitrite": "positive"
+          },
+          "units": {
+            "age_years": "y",
+            "respiratory_rate": "次/min",
+            "systolic_bp": "mmHg",
+            "pulse_rate": "次/min",
+            "temperature_c": "°C",
+            "oxygen_saturation": "%",
+            "blood_urea_mmol": "mmol/L",
+            "sodium_mmol": "mmol/L",
+            "glucose_mmol": "mmol/L",
+            "hematocrit_pct": "%"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "临界/轻度异常病例",
+          "name_zh_tw": "臨界/輕度異常病例",
+          "name_en": "Borderline / Mild Abnormal Case",
+          "name_ja": "境界域・軽度異常症例",
+          "name_fr": "Cas limite / anomalie légère",
+          "name_es": "Caso límite / anomalía leve",
+          "inputs": {
+            "age_years": 78,
+            "sex": "female",
+            "respiratory_rate": 21,
+            "systolic_bp": 105,
+            "pulse_rate": 98,
+            "temperature_c": 38.4,
+            "altered_mental_status": "0",
+            "oxygen_saturation": 92,
+            "blood_urea_mmol": 12,
+            "sodium_mmol": 132,
+            "glucose_mmol": 8.2,
+            "hematocrit_pct": 28,
+            "pleural_effusion": "1",
+            "nursing_home_resident": "0",
+            "neoplasm": "0",
+            "liver_disease": "0",
+            "congestive_heart_failure": "1",
+            "cerebrovascular_disease": "0",
+            "renal_disease": "1",
+            "urine_leukocyte_esterase": "positive",
+            "urine_nitrite": "negative"
+          },
+          "units": {
+            "age_years": "y",
+            "respiratory_rate": "次/min",
+            "systolic_bp": "mmHg",
+            "pulse_rate": "次/min",
+            "temperature_c": "°C",
+            "oxygen_saturation": "%",
+            "blood_urea_mmol": "mmol/L",
+            "sodium_mmol": "mmol/L",
+            "glucose_mmol": "mmol/L",
+            "hematocrit_pct": "%"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "重度超限高危病例",
+          "name_zh_tw": "重度超限高危病例",
+          "name_en": "Severe High-Risk Alert Case",
+          "name_ja": "重度・高リスク警告症例",
+          "name_fr": "Cas sévère à haut risque",
+          "name_es": "Caso grave de alto riesgo",
+          "inputs": {
+            "age_years": 85,
+            "sex": "male",
+            "respiratory_rate": 32,
+            "systolic_bp": 82,
+            "pulse_rate": 128,
+            "temperature_c": 40.2,
+            "altered_mental_status": "1",
+            "oxygen_saturation": 86,
+            "blood_urea_mmol": 15.5,
+            "sodium_mmol": 126,
+            "glucose_mmol": 16,
+            "hematocrit_pct": 26,
+            "pleural_effusion": "1",
+            "nursing_home_resident": "1",
+            "neoplasm": "1",
+            "liver_disease": "0",
+            "congestive_heart_failure": "1",
+            "cerebrovascular_disease": "0",
+            "renal_disease": "1",
+            "urine_leukocyte_esterase": "positive",
+            "urine_nitrite": "positive"
+          },
+          "units": {
+            "age_years": "y",
+            "respiratory_rate": "次/min",
+            "systolic_bp": "mmHg",
+            "pulse_rate": "次/min",
+            "temperature_c": "°C",
+            "oxygen_saturation": "%",
+            "blood_urea_mmol": "mmol/L",
+            "sodium_mmol": "mmol/L",
+            "glucose_mmol": "mmol/L",
+            "hematocrit_pct": "%"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "美制/传统单位换算",
+          "name_zh_tw": "美制/傳統單位換算",
+          "name_en": "US / Conventional Units Conversion",
+          "name_ja": "米国式・従来単位への換算",
+          "name_fr": "Conversion d'unités US / usuelles",
+          "name_es": "Conversión a unidades EE. UU. / convencionales",
+          "inputs": {
+            "age_years": 55,
+            "sex": "male",
+            "respiratory_rate": 20,
+            "systolic_bp": 130,
+            "pulse_rate": 84,
+            "temperature_c": 100.4,
+            "altered_mental_status": "0",
+            "oxygen_saturation": 97,
+            "blood_urea_mmol": 20,
+            "sodium_mmol": 138,
+            "glucose_mmol": 180,
+            "hematocrit_pct": 44,
+            "pleural_effusion": "0",
+            "nursing_home_resident": "0",
+            "neoplasm": "0",
+            "liver_disease": "0",
+            "congestive_heart_failure": "0",
+            "cerebrovascular_disease": "0",
+            "renal_disease": "0",
+            "urine_leukocyte_esterase": "positive",
+            "urine_nitrite": "negative"
+          },
+          "units": {
+            "age_years": "y",
+            "respiratory_rate": "次/min",
+            "systolic_bp": "mmHg",
+            "pulse_rate": "次/min",
+            "temperature_c": "°F",
+            "oxygen_saturation": "%",
+            "blood_urea_mmol": "mg/dL",
+            "sodium_mmol": "mmol/L",
+            "glucose_mmol": "mg/dL",
+            "hematocrit_pct": "%"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "特殊人群参数校核",
+          "name_zh_tw": "特殊族群參數校核",
+          "name_en": "Special Population Calibration",
+          "name_ja": "特殊患者群のパラメータ校正",
+          "name_fr": "Calibration pour population spéciale",
+          "name_es": "Calibración para población especial",
+          "inputs": {
+            "age_years": 70,
+            "sex": "male",
+            "respiratory_rate": 20,
+            "systolic_bp": 120,
+            "pulse_rate": 80,
+            "temperature_c": 37,
+            "altered_mental_status": "0",
+            "oxygen_saturation": 97,
+            "blood_urea_mmol": 5,
+            "sodium_mmol": 140,
+            "glucose_mmol": 5.5,
+            "hematocrit_pct": 41,
+            "pleural_effusion": "0",
+            "nursing_home_resident": "0",
+            "neoplasm": "0",
+            "liver_disease": "0",
+            "congestive_heart_failure": "0",
+            "cerebrovascular_disease": "0",
+            "renal_disease": "0",
+            "urine_leukocyte_esterase": "negative",
+            "urine_nitrite": "negative"
+          },
+          "units": {
+            "age_years": "y",
+            "respiratory_rate": "次/min",
+            "systolic_bp": "mmHg",
+            "pulse_rate": "次/min",
+            "temperature_c": "°C",
+            "oxygen_saturation": "%",
+            "blood_urea_mmol": "mmol/L",
+            "sodium_mmol": "mmol/L",
+            "glucose_mmol": "mmol/L",
+            "hematocrit_pct": "%"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}
